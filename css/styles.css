@@ -1,1 +1,94 @@
 /* estilos para retroworld */
+:root {
+  /* 1. FONDOS Y SUPERFICIES */
+  --bg-pag: #d8edff;          /* Fondo principal de la web */
+  --bg-osc: #1926d2;          /* Header, footer y fondo de rótulos */
+  --bg-box: #e7f2f1;           /* Fondos de cajas y bloques */
+  --bg-cell: #91c9fa;          /* Fondo de celdas o datos destacados */
+  /*--bg-input: #ffffff;         /* Fondo limpio para campos de formulario */
+
+  /* 2. TEXTOS */
+  --text-osc: #000000;        /* Texto genérico de lectura */
+  --text-cla: #ffffff;       /* Texto principal sobre fondos oscuros */
+  /*--text-ice: #d8edff;         /* Texto secundario sobre fondos oscuros */
+  --text-rot-osc: #1926d2;       /* Títulos y enlaces sobre fondos claros */
+  --text-rot-cla: #51d3f5;        /* Rótulos y enlaces sobre fondos oscuros */
+  --color-fecha: #d19f21;       /* Fecha de la web */
+
+  /* 3. REALCES Y ACENTOS */
+  --accent-magenta: #c848e2;   /* Uso puntual y estados :hover */
+
+  /* 4. DEGRADADOS DE GENERACIONES (100% opacidad) */
+  --grad-gen2: linear-gradient(135deg, #b84333 0%, #ef809e 100%);
+  --grad-gen3: linear-gradient(135deg, #2b2d8c 0%, #656dd8 100%);
+  --grad-gen4: linear-gradient(135deg, #9f8107 0%, #e6b800 100%);
+  --grad-gen5: linear-gradient(135deg, #5a6b7c 0%, #c9c5dc 100%);
+
+  /* 5. TIPOGRAFÍAS */
+  --font-titulo: 'Press Start 2P', monospace;
+  --font-texto: 'Open Sans', sans-serif;
+
+  /* 6. MEDIDAS Y ACABADOS REUTILIZABLES */
+  --container-width: 1120px;
+  --esquinas: 5px;
+  /*--shadow-retro: 4px 4px 0px #1926d2;*/
+}
+/* especificaciones para el logo*/
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem; /* Área táctil mínima de 48px */
+  font-family: var(--font-titulo, 'Press Start 2P', monospace);
+  font-size: clamp(1.25rem, 6vw, 1.65rem);
+  color: var(--text-rot-cla, #51d3f5);
+  text-shadow: 0rem 0.14rem 0 var(--accent-magenta, #c848e2);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent-magenta, #c848e2);
+  text-shadow: 0rem -0.14rem 0 var(--text-rot-cla, #51d3f5);
+}
+/*------------------- base y contenedores-------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html{
+  /* rem 1 =16px el minimo*/
+  font-size: 100%;
+}
+body{
+  font-family: var(--font-texto);
+  background-color: var(--bg-pag);
+  color: var(--text-osc);
+}
+a{
+  color: inherit;
+  text-decoration: none;
+}
+.container{
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  /*lo mismo que padding-left: 1rem; padding-rigth: 1rem;*/
+  padding-inline: 1rem;
+}
+/*   header y zona principal ----------------------------------------------*/
+.site-header{
+  background-color: var(--bg-osc);
+  color: var(--text-cla);
+  padding-top: 0.85rem;
+  padding-bottom: 0.25rem;
+
+}
+.header-inner{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+header.t:hover{
+  transform: scale(1.5);
+}
