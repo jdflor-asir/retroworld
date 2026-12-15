@@ -16,20 +16,21 @@
     <!-- Hoja de estilos -->
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+    <script src="./js/main.js" defer></script>
 </head>
 
 <body>
 
   <!-- 1. CABECERA PRINCIPAL -->
-  <header class="site-header">
-    <div class="contenedor header-inner">
+  <header class="cabecera-sitio">
+    <div class="contenedor cabecera-interior">
       <a href="index.html" class="logo" aria-label="Inicio de Retro*World">
         RETRO<span>*</span>WORLD
       </a>
 
   <!-- Fila inferior en móvil: Menú + Botones de accesibilidad a la derecha -->
-      <div class="nav-bar-wrapper">
-        <nav class="main-nav">
+      <div class="barra-navegacion">
+        <nav class="menu-principal">
           <ul>
             <li><a href="#biblioteca" class="active">BIBLIOTECA</a></li>
             <li><a href="#galeria">GALERIA</a></li>
@@ -39,11 +40,11 @@
         </nav>
 
      <!-- Botones A-, A+ y Bombilla -->
-        <div class="accessibility-tools">
-          <button type="button" id="btn-font-dec" class="btn-font btn-font-sm" aria-label="Reducir tamaño de texto" title="Reducir texto">A</button>
-          <button type="button" id="btn-font-inc" class="btn-font btn-font-lg" aria-label="Aumentar tamaño de texto" title="Aumentar texto">A</button>
-          <button type="button" id="btn-theme-toggle" class="btn-bulb" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">
-            <img id="bulb-icon" src="assets/bombilla-off.webp" alt="Cambiar tema">
+        <div class="herramientas-accesibilidad">
+          <button type="button" id="boton-reducir-fuente" class="boton-fuente boton-fuente-peq" aria-label="Reducir tamaño de texto" title="Reducir texto">A</button>
+          <button type="button" id="boton-aumentar-fuente" class="boton-fuente boton-fuente-gra" aria-label="Aumentar tamaño de texto" title="Aumentar texto">A</button>
+          <button type="button" id="boton-cambiar-tema" class="boton-bombilla" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">
+            <img id="icono-bombilla" src="./assets/bombilla-off.webp" alt="Cambiar tema">
           </button>
         </div>
       </div> 
@@ -51,31 +52,122 @@
   </header>
 
   <!-- 2. CONTENEDOR PRINCIPAL (Aquí iremos metiendo las secciones paso a paso) -->
-  <main class="contenedor main-layout">
-  <!-- 1. Franja superior: Eslogan y Fecha actual -->
-    <section class="hero-banner">
-      <h1 class="site-tagline">EL PASADO NUNCA ESTUVO TAN CERCA</h1>
-      <time id="fecha-actual" class="web-date"></time>
+  <main class="contenedor contenido-principal">
+  <!-- 2.1. Franja superior: Eslogan y Fecha actual -->
+    <section class="franja-eslogan">
+      <h1 class="eslogan-sitio">EL PASADO NUNCA ESTUVO TAN CERCA</h1>
+      <time id="fecha-actual" class="fecha-web"></time>
     </section>   
-    <!-- 2. Buscador de juegos y filtro por sistema -->
+    <!-- 2.2. Buscador excluyente: por juego o por sistema -->
     <section id="biblioteca" class="seccion-buscador">
       <div class="campo-busqueda">
-        <label for="entrada-busqueda" class="etiqueta-campo">Buscar juego</label>
-        <input type="search" id="entrada-busqueda" placeholder="Ej. Dynamite Headdy, Sonic..." autocomplete="off">
+        <label for="buscar-juego" class="etiqueta-campo">Buscar por juego</label>
+        <input type="search" id="buscar-juego" placeholder="Ej. Sonic, Shining Force..." autocomplete="off">
       </div>
 
       <div class="campo-busqueda">
-        <label for="filtro-sistema" class="etiqueta-campo">Sistema</label>
-        <select id="filtro-sistema">
-          <option value="todos">Todas las consolas</option>
-          <option value="megadrive" selected>Megadrive</option>
-          <option value="snes">Super Nintendo</option>
-          <option value="nes">NES</option>
-          <option value="psx">PlayStation</option>
-        </select>
+        <label for="buscar-sistema" class="etiqueta-campo">Buscar por sistema</label>
+        <input type="search" id="buscar-sistema" placeholder="Ej. Atari 2600, Megadrive..." autocomplete="off">
       </div>
-    </section> 
+    </section>
+
+    <!-- Zona A: Resultados cuando se busca por SISTEMA (oculta al inicio) -->
+    <section id="resultados-sistema" class="resultados-sistema" hidden>
+      <h2 id="titulo-sistema" class="seccion-titulo-barra">JUEGOS DEL SISTEMA</h2>
+      <div id="lista-juegos-sistema" class="rejilla-juegos"></div>
+    </section>
+
+<!-- Zona B: Ficha individual cuando se busca por JUEGO o SISTEMA -->
+    <section id="ficha-juego" class="ficha-videojuego">
+
+      <!-- BLOQUE 1 (Izquierda superior): Tabla de datos + Foto consola + Misión -->
+      <article class="caja-detalles-juego">
+        <div class="especificaciones-cabecera">
+          <table class="especificaciones-tabla">
+            <tbody>
+              <tr>
+                <th scope="row">Año de lanzamiento</th>
+                <td id="dato-anio">1994</td>
+              </tr>
+              <tr>
+                <th scope="row">Sistema</th>
+                <td id="dato-sistema">Megadrive</td>
+              </tr>
+              <tr>
+                <th scope="row">Género</th>
+                <td id="dato-genero">Plataformas / Acción arcade</td>
+              </tr>
+              <tr>
+                <th scope="row">Jugadores</th>
+                <td id="dato-jugadores">1</td>
+              </tr>
+              <tr>
+                <th scope="row">Compañía</th>
+                <td id="dato-compania">Treasure / SEGA</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <figure class="figura-consola">
+            <img id="imagen-consola" src="./assets/consola-megadrive.webp" alt="Consola Sega Megadrive">
+          </figure>
+        </div>
+
+        <h2 class="seccion-titulo-barra">MISIÓN</h2>
+        <div id="texto-mision" class="mision-texto">
+          <p>El malvado Rey Dark Demon se ha apoderado del mundo de las marionetas y está convirtiendo a todos sus habitantes en sus malvados esbirros.</p>
+          <p>Solo Headdy, un muñeco de lo más peculiar equipado con una cabeza de quita y pon, puede plantarle cara y salvar a sus amigos.</p>
+          <p>¡11 cabezas diferentes! Usa cabezas bomba, mazo, aspiradora o de succión para golpear, colgarte y destruir a tus enemigos.</p>
+          <p>Enfréntate a su gran rival, la tenaz emboscada de Trouble Bruin, y vence a los jefes más extravagantes sobre el escenario.</p>
+          <p>Acción e imaginación pura en 16 bits: un juego repleto de efectos visuales sorprendentes, humor desbordante y fases de bonus secretas.</p>
+        </div>
+      </article>
+
+      <!-- BLOQUE 2 (Columna derecha alargada): Selector de región + Carátulas Front y Back -->
+      <aside class="caja-caratulas-juego" aria-label="Carátulas por región">
+        <div class="region-pestanas" role="group" aria-label="Seleccionar región de carátula">
+          <button type="button" class="region-boton active" data-region="eu">EU</button>
+          <button type="button" class="region-boton" data-region="usa">USA</button>
+          <button type="button" class="region-boton" data-region="jap">JAP</button>
+        </div>
+
+        <div class="caratulas-rejilla">
+          <figure class="tarjeta-caratula">
+            <figcaption>Front</figcaption>
+            <img id="caratula-frontal" src="./assets/headdy-front-eu.webp" alt="Carátula frontal europea de Dynamite Headdy">
+          </figure>
+
+          <figure class="tarjeta-caratula">
+            <figcaption>Back</figcaption>
+            <img id="caratula-trasera" src="./assets/headdy-back-eu.webp" alt="Carátula trasera europea de Dynamite Headdy">
+          </figure>
+        </div>
+      </aside>
+
+      <!-- BLOQUE 3 (Izquierda inferior, bajo Misión): Solo el carrusel de capturas -->
+      <div class="caja-capturas">
+        <p class="titulo-carrusel">Carrusel</p>
+
+        <div class="controles-carrusel">
+          <button type="button" id="carrusel-anterior" class="flecha-carrusel" aria-label="Captura anterior">&#9664;</button>
+
+          <div id="pista-carrusel" class="pista-carrusel">
+            <img src="./assets/headdy-captura-1.webp" alt="Captura de pantalla 1 de Dynamite Headdy">
+            <img src="./assets/headdy-captura-2.webp" alt="Captura de pantalla 2 de Dynamite Headdy">
+          </div>
+
+          <button type="button" id="carrusel-siguiente" class="flecha-carrusel" aria-label="Captura siguiente">&#9654;</button>
+        </div>
+      </div>
+
+      <!-- BLOQUE 4 (Debajo del carrusel, en la misma columna izquierda): Botones de recursos -->
+      <div class="acciones-recursos-juego">
+        <button type="button" id="boton-trucos" class="boton-retro">TRUCOS</button>
+        <button type="button" id="boton-manual" class="boton-retro">MANUAL</button>
+        <button type="button" id="boton-guia" class="boton-retro">GUÍA</button>
+      </div>
+
+    </section>
   </main>
-  <script src="js/main.js"></script>
 </body>
 </html>

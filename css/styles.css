@@ -108,14 +108,14 @@ ul {
 }
 
 /* 3. CABECERA Y NAVEGACIÓN (Mobile-First) ---------------------------------------------------------- */
-.site-header {
+.cabecera-sitio {
   background-color: var(--bg-osc);
   color: var(--text-cla);
   padding-block: var(--espacio-xs);
   border-bottom: 0.25rem solid var(--text-rot-cla);
 }
 
-.header-inner {
+.cabecera-interior {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -144,14 +144,14 @@ ul {
   transform: scale(1.03);
 }
 
-.main-nav ul {
+.menu-principal ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--espacio-xs);
 }
 
-.main-nav a {
+.menu-principal a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -164,19 +164,19 @@ ul {
   transition: color var(--transicion-fast), background-color var(--transicion-fast);
 }
 
-.main-nav a:hover,
-.main-nav a:focus-visible {
+.menu-principal a:hover,
+.menu-principal a:focus-visible {
   color: var(--text-rot-cla);
   background-color: rgba(255, 255, 255, 0.12);
 }
 
-.main-nav a.active {
+.menu-principal a.active {
   color: var(--text-rot-cla);
   border-bottom: 0.2rem solid var(--accent-magenta);
 }
 
 /* Contenedor horizontal: enlaces del menú + iconos de accesibilidad */
-.nav-bar-wrapper {
+.barra-navegacion {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -185,14 +185,14 @@ ul {
   width: 100%;
 }
 
-.accessibility-tools {
+.herramientas-accesibilidad {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 /* Botones cuadrados con borde blanco para la "A" pequeña y grande */
-.btn-font {
+.boton-fuente {
   width: 3rem;       /* 48px área táctil */
   height: 3rem;
   display: inline-flex;
@@ -208,22 +208,22 @@ ul {
   transition: background-color var(--transicion-fast), transform var(--transicion-fast);
 }
 
-.btn-font-sm {
+.boton-fuente-peq {
   font-size: 0.85rem; /* A pequeña */
 }
 
-.btn-font-lg {
+.boton-fuente-gra {
   font-size: 1.35rem; /* A grande */
 }
 
-.btn-font:hover,
-.btn-font:focus-visible {
+.boton-fuente:hover,
+.boton-fuente:focus-visible {
   background-color: var(--accent-magenta);
   transform: translateY(-2px);
 }
 
 /* Botón con la imagen de la bombilla */
-.btn-bulb {
+.boton-bombilla {
   width: 3rem;
   height: 3rem;
   display: inline-flex;
@@ -236,26 +236,26 @@ ul {
   transition: transform var(--transicion-fast);
 }
 
-.btn-bulb img {
+.boton-bombilla img {
   height: 3rem;
   width: auto;
   object-fit: contain;
 }
 /* aumenta tamaño bombilla */
-.btn-bulb:hover,
-.btn-bulb:focus-visible {
+.boton-bombilla:hover,
+.boton-bombilla:focus-visible {
   transform: scale(1.2);
 }
 
 /*    4. ZONA PRINCIPAL Y FRANJA DE ESLOGAN (Mobile-First) ------------------------------------------- */
-.main-layout {
+.contenido-principal {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-md); /* 24px entre secciones principales */
   padding-block: var(--espacio-sm);
 }
 
-.hero-banner {
+.franja-eslogan {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -263,7 +263,7 @@ ul {
   gap: var(--espacio-xs);
 }
 
-.web-date {
+.fecha-web {
   align-self: flex-start;
   font-family: var(--font-titulo);
   font-size: 0.85rem;
@@ -271,7 +271,7 @@ ul {
   text-shadow: 1px 1px 0 var(--text-osc);
 }
 
-.site-tagline {
+.eslogan-sitio {
   font-family: var(--font-titulo);
   font-size: clamp(0.85rem, 3.8vw, 1.35rem);
   color: var(--text-rot-osc);
@@ -281,14 +281,19 @@ ul {
 /* 5. BUSCADOR Y FILTRO --------------------------------------------------------------------------- */
 .seccion-buscador {
   display: flex;
-  flex-direction: column;
+  flex-direction: row; /* Pone las dos cajas en fila horizontal */
+  align-items: flex-end; /* Alinea las cajas azul oscuro por abajo */
   gap: var(--espacio-xs);
 }
 
-.campo-busqueda {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+/* La primera caja ("Buscar juego") ocupa más espacio (aprox. 65%) */
+.campo-busqueda:first-child {
+  flex: 1.4;
+}
+
+/* La segunda caja ("Sistema") ocupa menos espacio (aprox. 35%) */
+.campo-busqueda:last-child {
+  flex: 1;
 }
 
 .etiqueta-campo {
@@ -314,21 +319,21 @@ ul {
 
 .campo-busqueda input::placeholder {
   color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
 }
 
-.campo-busqueda input:focus,
-.campo-busqueda select:focus {
+.campo-busqueda input:focus {
   outline: none;
   border-color: var(--accent-magenta);
   box-shadow: 0 0 0 3px rgba(200, 72, 226, 0.35);
 }
 
 /* Mensaje de estado de API */
-.api-status:empty {
+.api-estado:empty {
   display: none;
 }
 
-.api-status {
+.api-estado {
   padding: var(--espacio-xs) var(--espacio-sm);
   background-color: var(--bg-box);
   border: 2px solid var(--border-retro);
@@ -337,18 +342,46 @@ ul {
   text-align: center;
 }
 
-/* 6. FICHA DEL VIDEOJUEGO (Tabla, Misión, Carátulas y Carrusel) -----------------------------------------------*/
-.game-showcase {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-md);
+/* 6. FICHA DEL VIDEOJUEGO (3 Bloques: Principal, Carátulas derecha y Carrusel abajo) ---------------- */
+.ficha-videojuego {
+  display: grid;
+  grid-template-columns: 1fr; /* En móviles muy estrechos (<420px) se apilan para mantener 48px táctiles */
+  gap: var(--espacio-xs);
+}
+
+/* A partir de 420px (boceto móvil estándar), 2 columnas: izquierda ancha y derecha alargada */
+@media (min-width: 26.25rem) {
+  .ficha-videojuego {
+    grid-template-columns: 1.85fr 1fr;
+    align-items: stretch;
+  }
+
+  /* Bloque 1: arriba a la izquierda */
+  .caja-detalles-juego {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Bloque 2: columna derecha completa (abarca filas 1,2 y 3) */
+  .caja-caratulas-juego {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Bloque 3: abajo a la izquierda, bajo el bloque principal */
+  .caja-capturas {
+    grid-column: 1;
+    grid-row: 3;
+  }
 }
 
 /* Cajas comunes con estilo retro */
-.game-details-box,
-.game-covers-box,
-.screenshots-box,
-.news-sidebar {
+.caja-detalles-juego,
+.caja-caratulas-juego,
+.caja-capturas,
+.barra-noticias {
   background-color: var(--bg-box);
   border: 2px solid var(--border-retro);
   border-radius: var(--esquinas);
@@ -356,38 +389,54 @@ ul {
   box-shadow: var(--shadow-retro);
 }
 
-.specs-top {
+.especificaciones-cabecera {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-xs);
   margin-bottom: var(--espacio-xs);
 }
 
-.specs-table {
+/* Tabla a la izquierda y foto de consola a la derecha cuando cabe */
+@media (min-width: 34rem) {
+  .especificaciones-cabecera {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .especificaciones-tabla {
+    flex: 1.5;
+  }
+
+  .figura-consola {
+    flex: 1;
+  }
+}
+
+.especificaciones-tabla {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-.specs-table th,
-.specs-table td {
+.especificaciones-tabla th,
+.especificaciones-tabla td {
   border: 1px solid var(--border-retro);
   padding: 0.45rem 0.6rem;
   text-align: left;
 }
 
-.specs-table th {
+.especificaciones-tabla th {
   background-color: var(--bg-cell);
   color: var(--text-osc);
   font-weight: 700;
-  width: 42%;
+  width: 45%;
 }
 
-.specs-table td {
+.especificaciones-tabla td {
   background-color: var(--bg-input);
 }
 
-.console-figure {
+.figura-consola {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -397,13 +446,13 @@ ul {
   border-radius: var(--esquinas);
 }
 
-.console-figure img {
+.figura-consola img {
   max-height: 8.5rem;
   object-fit: contain;
 }
 
 /* Barra azul de título de bloque (MISIÓN, NOTICIAS) */
-.section-bar-title {
+.seccion-titulo-barra {
   background-color: var(--bg-osc);
   color: var(--text-cla);
   font-family: var(--font-titulo);
@@ -414,7 +463,7 @@ ul {
   margin-bottom: var(--espacio-xs);
 }
 
-.mission-text {
+.mision-texto {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -423,70 +472,75 @@ ul {
 }
 
 /* Pestañas de región EU / USA / JAP */
-.region-tabs {
+.region-pestanas {
   display: flex;
   gap: var(--espacio-xs);
   margin-bottom: var(--espacio-xs);
 }
 
-.region-btn {
+.region-boton {
   flex: 1;
-  min-height: 3rem; /* 48px */
+  min-width: 3rem;  /* 48px área táctil mínima */
+  min-height: 3rem; /* 48px área táctil mínima */
   background-color: var(--bg-input);
   color: var(--text-osc);
   border: 2px solid var(--border-retro);
   border-radius: var(--esquinas);
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color var(--transicion-fast), color var(--transicion-fast);
 }
 
-.region-btn:hover,
-.region-btn.active {
+.region-boton:hover,
+.region-boton.active {
   background-color: var(--bg-osc);
   color: var(--text-cla);
 }
 
-.covers-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* Carátulas Front y Back apiladas en vertical en la columna derecha */
+.caratulas-rejilla {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: var(--espacio-xs);
+  flex: 1;
 }
 
-.cover-card figcaption,
-.main-screenshot figcaption,
-.carousel-title {
+.tarjeta-caratula figcaption,
+.captura-principal figcaption,
+.titulo-carrusel {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-rot-osc);
   margin-bottom: 0.25rem;
 }
 
-.cover-card img,
-.main-screenshot img {
+.tarjeta-caratula img,
+.captura-principal img {
   width: 100%;
   border: 1px solid var(--border-retro);
   border-radius: var(--esquinas);
 }
 
 /* Carrusel y botones TRUCOS / MANUAL / GUÍA */
-.screenshots-box {
+.caja-capturas {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-sm);
 }
 
-.carousel-title {
+.titulo-carrusel {
   text-align: center;
 }
 
-.carousel-controls {
+.controles-carrusel {
   display: flex;
   align-items: center;
   gap: var(--espacio-xs);
 }
 
-.carousel-arrow {
+.flecha-carrusel {
   min-width: 3rem;
   min-height: 3rem;
   background-color: var(--bg-osc);
@@ -498,31 +552,31 @@ ul {
   transition: background-color var(--transicion-fast);
 }
 
-.carousel-arrow:hover {
+.flecha-carrusel:hover {
   background-color: var(--accent-magenta);
 }
 
-.carousel-track {
+.pista-carrusel {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--espacio-xs);
   flex: 1;
 }
 
-.carousel-track img {
+.pista-carrusel img {
   width: 100%;
   border: 1px solid var(--border-retro);
   border-radius: var(--esquinas);
 }
 
-.game-resources-actions {
+.acciones-recursos-juego {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--espacio-xs);
 }
 
-.btn-retro {
+.boton-retro {
   flex: 1 1 6rem;
   min-height: 3rem;
   padding-inline: var(--espacio-xs);
@@ -530,14 +584,15 @@ ul {
   color: var(--text-rot-osc);
   border: 2px solid var(--border-retro);
   border-radius: var(--esquinas);
+  box-shadow: var(--shadow-retro);
   font-family: var(--font-titulo);
   font-size: 0.7rem;
   cursor: pointer;
   transition: background-color var(--transicion-fast), color var(--transicion-fast), transform var(--transicion-fast);
 }
 
-.btn-retro:hover,
-.btn-retro:focus-visible {
+.boton-retro:hover,
+.boton-retro:focus-visible {
   background-color: var(--bg-osc);
   color: var(--text-cla);
   transform: translateY(-2px);
