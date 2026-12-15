@@ -1,11 +1,12 @@
 /* estilos para retroworld */
+/* VARIABLES GENERALES Y TEMA OSCURO ---------------------------------------------------- */
 :root {
   /* 1. FONDOS Y SUPERFICIES */
   --bg-pag: #d8edff;          /* Fondo principal de la web */
   --bg-osc: #1926d2;          /* Header, footer y fondo de rótulos */
   --bg-box: #e7f2f1;           /* Fondos de cajas y bloques */
   --bg-cell: #91c9fa;          /* Fondo de celdas o datos destacados */
-  /*--bg-input: #ffffff;         /* Fondo limpio para campos de formulario */
+  --bg-input: #ffffff;         /* Fondo limpio para campos de formulario */
 
   /* 2. TEXTOS */
   --text-osc: #000000;        /* Texto genérico de lectura */
@@ -16,7 +17,10 @@
   --color-fecha: #d19f21;       /* Fecha de la web */
 
   /* 3. REALCES Y ACENTOS */
-  --accent-magenta: #c848e2;   /* Uso puntual y estados :hover */
+  --accent-magenta: #c848e2;    /* Uso puntual y estados :hover */
+  --border-retro: #1926d2;      /* Color principal de bordes */
+  --error-color: #d32f2f;       /* Rojo validación error */
+  --success-color: #2e7d32;        /* Verde validación correcta */
 
   /* 4. DEGRADADOS DE GENERACIONES (100% opacidad) */
   --grad-gen2: linear-gradient(135deg, #b84333 0%, #ef809e 100%);
@@ -28,67 +32,512 @@
   --font-titulo: 'Press Start 2P', monospace;
   --font-texto: 'Open Sans', sans-serif;
 
-  /* 6. MEDIDAS Y ACABADOS REUTILIZABLES */
-  --container-width: 1120px;
-  --esquinas: 5px;
-  /*--shadow-retro: 4px 4px 0px #1926d2;*/
+  /* 6. MEDIDAS Y ACABADOS REUTILIZABLES CON MÚLTIPLOS DE 8PX=0.5REM*/
+  --espacio-xs: 0.5rem;         /* 8px - separación mínima entre objetos */
+  --espacio-sm: 1rem;           /* 16px - separación mínima al bordes */
+  --espacio-md: 1.5rem;         /* 24px - separación grande entre objetos*/
+  --contenedor-width: 75rem;   /* 1200px */
+  --esquinas: 0.3125rem;      /* 5px */
+  --shadow-retro: 0.25rem 0.25rem 0 var(--border-retro);
+  --transicion-fast: 0.2s ease;
 }
-/* especificaciones para el logo*/
-.logo {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem; /* Área táctil mínima de 48px */
-  font-family: var(--font-titulo, 'Press Start 2P', monospace);
-  font-size: clamp(1.25rem, 6vw, 1.65rem);
-  color: var(--text-rot-cla, #51d3f5);
-  text-shadow: 0rem 0.14rem 0 var(--accent-magenta, #c848e2);
-  letter-spacing: 0.05em;
-  text-decoration: none;
+  /* Tema oscuro (se activa desde JS con body.classList.toggle('dark-mode')) */
+body.dark-mode {
+  --bg-pag: #0d1117;
+  --bg-box: #161b22;
+  --bg-cell: #1f2937;
+  --bg-input: #21262d;
+  --text-osc: #e6edf3;
+  --text-rot-osc: #51d3f5;
+  --border-retro: #51d3f5;
 }
 
-.logo span {
-  color: var(--accent-magenta, #c848e2);
-  text-shadow: 0rem -0.14rem 0 var(--text-rot-cla, #51d3f5);
-}
-/*------------------- base y contenedores-------------- */
+
+
+/* 2. RESET Y ESTILOS GENERALES ----------------------------------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-html{
-  /* rem 1 =16px el minimo*/
-  font-size: 100%;
+
+html {
+  font-size: 100%; /* 1rem = 16px */
+  scroll-behavior: smooth;
 }
-body{
+
+body {
   font-family: var(--font-texto);
+  font-size: 1rem;
+  line-height: 1.5;
   background-color: var(--bg-pag);
   color: var(--text-osc);
+  transition: background-color var(--transicion-fast), color var(--transicion-fast);
 }
-a{
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
   color: inherit;
   text-decoration: none;
 }
-.container{
-  width: 100%;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  /*lo mismo que padding-left: 1rem; padding-rigth: 1rem;*/
-  padding-inline: 1rem;
+
+ul {
+  list-style: none;
 }
-/*   header y zona principal ----------------------------------------------*/
-.site-header{
+
+/* Oculta etiquetas visualmente pero las mantiene accesibles para lectores de pantalla */
+.oculto-vista {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--contenedor-width);
+  margin: 0 auto;
+  padding-inline: var(--espacio-sm); /* 16px mínimos a los bordes */
+}
+
+/* 3. CABECERA Y NAVEGACIÓN (Mobile-First) ---------------------------------------------------------- */
+.site-header {
   background-color: var(--bg-osc);
   color: var(--text-cla);
-  padding-top: 0.85rem;
-  padding-bottom: 0.25rem;
-
+  padding-block: var(--espacio-xs);
+  border-bottom: 0.25rem solid var(--text-rot-cla);
 }
-.header-inner{
+
+.header-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--espacio-xs);
 }
-header.t:hover{
-  transform: scale(1.5);
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  font-family: var(--font-titulo);
+  font-size: clamp(1.2rem, 5.5vw, 1.65rem);
+  color: var(--text-rot-cla);
+  text-shadow: 0 0.14rem 0 var(--accent-magenta);
+  letter-spacing: 0.05em;
+  transition: transform var(--transicion-fast);
+}
+
+.logo span {
+  color: var(--accent-magenta);
+  text-shadow: 0 -0.14rem 0 var(--text-rot-cla);
+}
+
+.logo:hover,
+.logo:focus-visible {
+  transform: scale(1.03);
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-xs);
+}
+
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem; /* 48px área táctil */
+  padding-inline: 0.6rem;
+  font-family: var(--font-titulo);
+  font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+  color: var(--text-cla);
+  border-radius: var(--esquinas);
+  transition: color var(--transicion-fast), background-color var(--transicion-fast);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--text-rot-cla);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.main-nav a.active {
+  color: var(--text-rot-cla);
+  border-bottom: 0.2rem solid var(--accent-magenta);
+}
+
+/* Controles de accesibilidad y usuario */
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  width: 100%;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.accessibility-tools {
+  display: flex;
+  gap: var(--espacio-xs);
+}
+
+.btn-control {
+  min-width: 3rem;
+  min-height: 3rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-cla);
+  border: 2px solid var(--text-rot-cla);
+  border-radius: var(--esquinas);
+  font-family: var(--font-titulo);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color var(--transicion-fast), transform var(--transicion-fast);
+}
+
+.btn-control:hover,
+.btn-control:focus-visible {
+  background-color: var(--accent-magenta);
+  border-color: var(--text-cla);
+  transform: translateY(-2px);
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.btn-logout {
+  min-height: 3rem;
+  background: none;
+  border: none;
+  color: var(--text-rot-cla);
+  font-family: var(--font-titulo);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color var(--transicion-fast);
+}
+
+.btn-logout:hover {
+  color: var(--accent-magenta);
+}
+
+.user-name {
+  font-family: var(--font-titulo);
+  font-size: 0.6rem;
+  color: var(--text-cla);
+  margin-top: -0.75rem;
+}
+
+/*    4. ZONA PRINCIPAL Y FRANJA DE ESLOGAN (Mobile-First) ------------------------------------------- */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md); /* 24px entre secciones principales */
+  padding-block: var(--espacio-sm);
+}
+
+.hero-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espacio-xs);
+}
+
+.web-date {
+  align-self: flex-start;
+  font-family: var(--font-titulo);
+  font-size: 0.85rem;
+  color: var(--color-fecha);
+  text-shadow: 1px 1px 0 var(--text-osc);
+}
+
+.site-tagline {
+  font-family: var(--font-titulo);
+  font-size: clamp(0.85rem, 3.8vw, 1.35rem);
+  color: var(--text-rot-osc);
+  line-height: 1.4;
+}
+
+/* 5. BUSCADOR Y FILTRO --------------------------------------------------------------------------- */
+.search-bar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-rot-osc);
+}
+
+.search-field input,
+.search-field select {
+  width: 100%;
+  min-height: 3rem; /* 48px área táctil */
+  padding-inline: var(--espacio-sm);
+  background-color: var(--bg-osc);
+  color: var(--text-cla);
+  border: 2px solid var(--border-retro);
+  border-radius: var(--esquinas);
+  font-family: var(--font-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color var(--transicion-fast), box-shadow var(--transicion-fast);
+}
+
+.search-field input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+  outline: none;
+  border-color: var(--accent-magenta);
+  box-shadow: 0 0 0 3px rgba(200, 72, 226, 0.35);
+}
+
+/* Mensaje de estado de API */
+.api-status:empty {
+  display: none;
+}
+
+.api-status {
+  padding: var(--espacio-xs) var(--espacio-sm);
+  background-color: var(--bg-box);
+  border: 2px solid var(--border-retro);
+  border-radius: var(--esquinas);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 6. FICHA DEL VIDEOJUEGO (Tabla, Misión, Carátulas y Carrusel) -----------------------------------------------*/
+.game-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+/* Cajas comunes con estilo retro */
+.game-details-box,
+.game-covers-box,
+.screenshots-box,
+.news-sidebar {
+  background-color: var(--bg-box);
+  border: 2px solid var(--border-retro);
+  border-radius: var(--esquinas);
+  padding: var(--espacio-xs);
+  box-shadow: var(--shadow-retro);
+}
+
+.specs-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-xs);
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.specs-table th,
+.specs-table td {
+  border: 1px solid var(--border-retro);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+}
+
+.specs-table th {
+  background-color: var(--bg-cell);
+  color: var(--text-osc);
+  font-weight: 700;
+  width: 42%;
+}
+
+.specs-table td {
+  background-color: var(--bg-input);
+}
+
+.console-figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--espacio-xs);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-retro);
+  border-radius: var(--esquinas);
+}
+
+.console-figure img {
+  max-height: 8.5rem;
+  object-fit: contain;
+}
+
+/* Barra azul de título de bloque (MISIÓN, NOTICIAS) */
+.section-bar-title {
+  background-color: var(--bg-osc);
+  color: var(--text-cla);
+  font-family: var(--font-titulo);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 0.6rem;
+  border-radius: var(--esquinas);
+  margin-bottom: var(--espacio-xs);
+}
+
+.mission-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 1rem; /* Mínimo 16px exigido */
+  padding: 0.25rem;
+}
+
+/* Pestañas de región EU / USA / JAP */
+.region-tabs {
+  display: flex;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-xs);
+}
+
+.region-btn {
+  flex: 1;
+  min-height: 3rem; /* 48px */
+  background-color: var(--bg-input);
+  color: var(--text-osc);
+  border: 2px solid var(--border-retro);
+  border-radius: var(--esquinas);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transicion-fast), color var(--transicion-fast);
+}
+
+.region-btn:hover,
+.region-btn.active {
+  background-color: var(--bg-osc);
+  color: var(--text-cla);
+}
+
+.covers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-xs);
+}
+
+.cover-card figcaption,
+.main-screenshot figcaption,
+.carousel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-rot-osc);
+  margin-bottom: 0.25rem;
+}
+
+.cover-card img,
+.main-screenshot img {
+  width: 100%;
+  border: 1px solid var(--border-retro);
+  border-radius: var(--esquinas);
+}
+
+/* Carrusel y botones TRUCOS / MANUAL / GUÍA */
+.screenshots-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+}
+
+.carousel-title {
+  text-align: center;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.carousel-arrow {
+  min-width: 3rem;
+  min-height: 3rem;
+  background-color: var(--bg-osc);
+  color: var(--text-cla);
+  border: none;
+  border-radius: var(--esquinas);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transicion-fast);
+}
+
+.carousel-arrow:hover {
+  background-color: var(--accent-magenta);
+}
+
+.carousel-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-xs);
+  flex: 1;
+}
+
+.carousel-track img {
+  width: 100%;
+  border: 1px solid var(--border-retro);
+  border-radius: var(--esquinas);
+}
+
+.game-resources-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-xs);
+}
+
+.btn-retro {
+  flex: 1 1 6rem;
+  min-height: 3rem;
+  padding-inline: var(--espacio-xs);
+  background-color: var(--bg-input);
+  color: var(--text-rot-osc);
+  border: 2px solid var(--border-retro);
+  border-radius: var(--esquinas);
+  font-family: var(--font-titulo);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color var(--transicion-fast), color var(--transicion-fast), transform var(--transicion-fast);
+}
+
+.btn-retro:hover,
+.btn-retro:focus-visible {
+  background-color: var(--bg-osc);
+  color: var(--text-cla);
+  transform: translateY(-2px);
 }
