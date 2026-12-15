@@ -175,75 +175,76 @@ ul {
   border-bottom: 0.2rem solid var(--accent-magenta);
 }
 
-/* Controles de accesibilidad y usuario */
-.header-controls {
+/* Contenedor horizontal: enlaces del menú + iconos de accesibilidad */
+.nav-bar-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: var(--espacio-sm);
+  gap: var(--espacio-xs);
   width: 100%;
-  padding-top: 0.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .accessibility-tools {
   display: flex;
-  gap: var(--espacio-xs);
+  align-items: center;
+  gap: 0.35rem;
 }
 
-.btn-control {
-  min-width: 3rem;
-  min-height: 3rem;
-  background-color: rgba(255, 255, 255, 0.12);
+/* Botones cuadrados con borde blanco para la "A" pequeña y grande */
+.btn-font {
+  width: 3rem;       /* 48px área táctil */
+  height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
   color: var(--text-cla);
-  border: 2px solid var(--text-rot-cla);
+  border: 2px solid var(--text-cla);
   border-radius: var(--esquinas);
-  font-family: var(--font-titulo);
-  font-size: 0.75rem;
+  font-family: var(--font-texto);
+  font-weight: 700;
   cursor: pointer;
   transition: background-color var(--transicion-fast), transform var(--transicion-fast);
 }
 
-.btn-control:hover,
-.btn-control:focus-visible {
+.btn-font-sm {
+  font-size: 0.85rem; /* A pequeña */
+}
+
+.btn-font-lg {
+  font-size: 1.35rem; /* A grande */
+}
+
+.btn-font:hover,
+.btn-font:focus-visible {
   background-color: var(--accent-magenta);
-  border-color: var(--text-cla);
   transform: translateY(-2px);
 }
 
-.user-badge {
-  display: flex;
+/* Botón con la imagen de la bombilla */
+.btn-bulb {
+  width: 3rem;
+  height: 3rem;
+  display: inline-flex;
   align-items: center;
-  gap: var(--espacio-xs);
-}
-
-.user-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.btn-logout {
-  min-height: 3rem;
-  background: none;
+  justify-content: center;
+  background: transparent;
   border: none;
-  color: var(--text-rot-cla);
-  font-family: var(--font-titulo);
-  font-size: 0.75rem;
   cursor: pointer;
-  transition: color var(--transicion-fast);
+  padding: 0;
+  transition: transform var(--transicion-fast);
 }
 
-.btn-logout:hover {
-  color: var(--accent-magenta);
+.btn-bulb img {
+  height: 3rem;
+  width: auto;
+  object-fit: contain;
 }
-
-.user-name {
-  font-family: var(--font-titulo);
-  font-size: 0.6rem;
-  color: var(--text-cla);
-  margin-top: -0.75rem;
+/* aumenta tamaño bombilla */
+.btn-bulb:hover,
+.btn-bulb:focus-visible {
+  transform: scale(1.2);
 }
 
 /*    4. ZONA PRINCIPAL Y FRANJA DE ESLOGAN (Mobile-First) ------------------------------------------- */
@@ -278,26 +279,26 @@ ul {
 }
 
 /* 5. BUSCADOR Y FILTRO --------------------------------------------------------------------------- */
-.search-bar-section {
+.seccion-buscador {
   display: flex;
   flex-direction: column;
   gap: var(--espacio-xs);
 }
 
-.search-field {
+.campo-busqueda {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.field-label {
+.etiqueta-campo {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-rot-osc);
 }
 
-.search-field input,
-.search-field select {
+.campo-busqueda input,
+.campo-busqueda select {
   width: 100%;
   min-height: 3rem; /* 48px área táctil */
   padding-inline: var(--espacio-sm);
@@ -311,12 +312,12 @@ ul {
   transition: border-color var(--transicion-fast), box-shadow var(--transicion-fast);
 }
 
-.search-field input::placeholder {
+.campo-busqueda input::placeholder {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.search-field input:focus,
-.search-field select:focus {
+.campo-busqueda input:focus,
+.campo-busqueda select:focus {
   outline: none;
   border-color: var(--accent-magenta);
   box-shadow: 0 0 0 3px rgba(200, 72, 226, 0.35);
