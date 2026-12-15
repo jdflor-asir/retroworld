@@ -5,33 +5,77 @@
     <!--   linea para que la web se adapte a la pantalla del dispositivo    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="jdflor">
+    <meta name="description" content="Retro*World - Información sobre videojuegos retro de los 80 y 90">
+    <title>Retro*World | Biblioteca de consolas y videojuegos de los 80-90</title>
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Press+Start+2P&display=swap"
           rel="stylesheet">
+
+    <!-- Hoja de estilos -->
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
-    <script src="./js/main.js" defer></script>
-    <title>Retro*World | Biblioteca de consolas y videojuegos de los 80-90</title>
 </head>
-<body> 
-  <header class="site-header t">
-  <div class="container header-inner">
-    <a href="#" class="logo">RETRO<span>*</span>WORLD</a>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <ul>
-        <li><a href="#catalogo" class="active">BIBLIOTECA</a></li>
-        <li><a href="#galeria">GALERIA</a></li>
-        <li><a href="#noticias">FOROS</a></li>
-        <li><a href="#contacto">CONTACTO</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-<main>
-  <div class="container">
-    <h1 class="site-tagline">EL PASADO NUNCA ESTUVO TAN CERCA</h1>
-  </div>
-</main>
+
+<body>
+
+  <!-- 1. CABECERA PRINCIPAL -->
+  <header class="site-header">
+    <div class="contenedor header-inner">
+      <a href="index.html" class="logo" aria-label="Inicio de Retro*World">
+        RETRO<span>*</span>WORLD
+      </a>
+
+  <!-- Fila inferior en móvil: Menú + Botones de accesibilidad a la derecha -->
+      <div class="nav-bar-wrapper">
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#biblioteca" class="active">BIBLIOTECA</a></li>
+            <li><a href="#galeria">GALERIA</a></li>
+            <li><a href="#foros">FOROS</a></li>
+            <li><a href="#contacto">CONTACTO</a></li>
+          </ul>
+        </nav>
+
+     <!-- Botones A-, A+ y Bombilla -->
+        <div class="accessibility-tools">
+          <button type="button" id="btn-font-dec" class="btn-font btn-font-sm" aria-label="Reducir tamaño de texto" title="Reducir texto">A</button>
+          <button type="button" id="btn-font-inc" class="btn-font btn-font-lg" aria-label="Aumentar tamaño de texto" title="Aumentar texto">A</button>
+          <button type="button" id="btn-theme-toggle" class="btn-bulb" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">
+            <img id="bulb-icon" src="assets/bombilla-off.webp" alt="Cambiar tema">
+          </button>
+        </div>
+      </div> 
+    </div>
+  </header>
+
+  <!-- 2. CONTENEDOR PRINCIPAL (Aquí iremos metiendo las secciones paso a paso) -->
+  <main class="contenedor main-layout">
+  <!-- 1. Franja superior: Eslogan y Fecha actual -->
+    <section class="hero-banner">
+      <h1 class="site-tagline">EL PASADO NUNCA ESTUVO TAN CERCA</h1>
+      <time id="fecha-actual" class="web-date"></time>
+    </section>   
+    <!-- 2. Buscador de juegos y filtro por sistema -->
+    <section id="biblioteca" class="seccion-buscador">
+      <div class="campo-busqueda">
+        <label for="entrada-busqueda" class="etiqueta-campo">Buscar juego</label>
+        <input type="search" id="entrada-busqueda" placeholder="Ej. Dynamite Headdy, Sonic..." autocomplete="off">
+      </div>
+
+      <div class="campo-busqueda">
+        <label for="filtro-sistema" class="etiqueta-campo">Sistema</label>
+        <select id="filtro-sistema">
+          <option value="todos">Todas las consolas</option>
+          <option value="megadrive" selected>Megadrive</option>
+          <option value="snes">Super Nintendo</option>
+          <option value="nes">NES</option>
+          <option value="psx">PlayStation</option>
+        </select>
+      </div>
+    </section> 
+  </main>
+  <script src="js/main.js"></script>
 </body>
 </html>
