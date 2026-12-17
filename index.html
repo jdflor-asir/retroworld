@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!--   linea para que la web se adapte a la pantalla del dispositivo    -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="author" content="jdflor">
     <meta name="description" content="Retro*World - Información sobre videojuegos retro de los 80 y 90">
     <title>Retro*World | Biblioteca de consolas y videojuegos de los 80-90</title>
@@ -32,17 +32,24 @@
       <div class="barra-navegacion">
         <nav class="menu-principal">
           <ul>
-            <li><a href="#biblioteca" class="active">BIBLIOTECA</a></li>
-            <li><a href="#galeria">GALERIA</a></li>
-            <li><a href="#foros">FOROS</a></li>
-            <li><a href="#contacto">CONTACTO</a></li>
+            <li><a href="index.html" class="active">BIBLIOTECA</a></li>
+            <li><a href="galeria.html">GALERIA</a></li>
+            <li><a href="foros.html">FOROS</a></li>
+            <li><a href="contacto.html">CONTACTO</a></li>
           </ul>
         </nav>
-
+    <!-- Zona Login -->
+        <div class="zona-usuario">
+          <img class="icono-recreativa" src="./assets/logon.png" alt="Acceso de usuario">
+          <a href="#foros" class="enlace-auth">Login</a>
+        </div>
      <!-- Botones A-, A+ y Bombilla -->
         <div class="herramientas-accesibilidad">
           <button type="button" id="boton-reducir-fuente" class="boton-fuente boton-fuente-peq" aria-label="Reducir tamaño de texto" title="Reducir texto">A</button>
           <button type="button" id="boton-aumentar-fuente" class="boton-fuente boton-fuente-gra" aria-label="Aumentar tamaño de texto" title="Aumentar texto">A</button>
+          <button type="button" id="boton-reset-fuente" class="boton-reset-fuente" aria-label="Restablecer tamaño de texto" title="Restablecer texto">
+            <img src="./assets/reset.webp" alt="Restablecer tamaño de fuente">
+          </button>
           <button type="button" id="boton-cambiar-tema" class="boton-bombilla" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">
             <img id="icono-bombilla" src="./assets/bombilla-off.webp" alt="Cambiar tema">
           </button>
@@ -51,22 +58,24 @@
     </div>
   </header>
 
-  <!-- 2. CONTENEDOR PRINCIPAL (Aquí iremos metiendo las secciones paso a paso) -->
+  <!-- 2. CONTENEDOR PRINCIPAL -->
   <main class="contenedor contenido-principal">
+
   <!-- 2.1. Franja superior: Eslogan y Fecha actual -->
     <section class="franja-eslogan">
       <h1 class="eslogan-sitio">EL PASADO NUNCA ESTUVO TAN CERCA</h1>
       <time id="fecha-actual" class="fecha-web"></time>
     </section>   
+
     <!-- 2.2. Buscador excluyente: por juego o por sistema -->
     <section id="biblioteca" class="seccion-buscador">
       <div class="campo-busqueda">
-        <label for="buscar-juego" class="etiqueta-campo">Buscar por juego</label>
+        <label for="buscar-juego" class="etiqueta-campo">Buscar juego</label>
         <input type="search" id="buscar-juego" placeholder="Ej. Sonic, Shining Force..." autocomplete="off">
       </div>
 
       <div class="campo-busqueda">
-        <label for="buscar-sistema" class="etiqueta-campo">Buscar por sistema</label>
+        <label for="buscar-sistema" class="etiqueta-campo">Buscar sistema</label>
         <input type="search" id="buscar-sistema" placeholder="Ej. Atari 2600, Megadrive..." autocomplete="off">
       </div>
     </section>
@@ -109,7 +118,7 @@
           </table>
 
           <figure class="figura-consola">
-            <img id="imagen-consola" src="./assets/consola-megadrive.webp" alt="Consola Sega Megadrive">
+            <img id="imagen-consola" src="./assets/megadrive-ficha.webp" alt="Consola Sega Megadrive">
           </figure>
         </div>
 
@@ -126,25 +135,41 @@
       <!-- BLOQUE 2 (Columna derecha alargada): Selector de región + Carátulas Front y Back -->
       <aside class="caja-caratulas-juego" aria-label="Carátulas por región">
         <div class="region-pestanas" role="group" aria-label="Seleccionar región de carátula">
-          <button type="button" class="region-boton active" data-region="eu">EU</button>
-          <button type="button" class="region-boton" data-region="usa">USA</button>
-          <button type="button" class="region-boton" data-region="jap">JAP</button>
+          <button type="button" class="region-boton active" data-region="eu" aria-pressed="true">
+            <span>EU</span>
+            <img src="./assets/eu-icon.png" class="bandera-region" alt="Bandera de Europa" width="24" height="16">
+          </button>
+
+          <button type="button" class="region-boton" data-region="usa" aria-pressed="false">
+            <span>USA</span>
+            <img src="./assets/usa-icon.png" class="bandera-region" alt="Bandera de Estados Unidos" width="24" height="16">
+          </button>
+
+          <button type="button" class="region-boton" data-region="jap" aria-pressed="false">
+            <span>JAP</span>
+            <img src="./assets/jap-icon.png" class="bandera-region" alt="Bandera de Japón" width="24" height="16">
+          </button>
         </div>
 
         <div class="caratulas-rejilla">
           <figure class="tarjeta-caratula">
             <figcaption>Front</figcaption>
-            <img id="caratula-frontal" src="./assets/headdy-front-eu.webp" alt="Carátula frontal europea de Dynamite Headdy">
+            <img id="caratula-frontal" src="./assets/dinamite-front.jpg" alt="Carátula frontal europea de Dynamite Headdy">
           </figure>
 
           <figure class="tarjeta-caratula">
             <figcaption>Back</figcaption>
-            <img id="caratula-trasera" src="./assets/headdy-back-eu.webp" alt="Carátula trasera europea de Dynamite Headdy">
+            <img id="caratula-trasera" src="./assets/dinamite-back.jpg" alt="Carátula trasera europea de Dynamite Headdy">
+          </figure>
+
+          <figure class="tarjeta-caratula tarjeta-screenshot">
+            <figcaption>Screenshot</figcaption>
+            <img id="captura-menu" src="./assets/dinamite-screen.png" alt="Pantalla de título europea de Dynamite Headdy">
           </figure>
         </div>
       </aside>
 
-      <!-- BLOQUE 3 (Izquierda inferior, bajo Misión): Solo el carrusel de capturas -->
+      <!-- BLOQUE 3 (bajo Misión): Solo el carrusel de capturas -->
       <div class="caja-capturas">
         <p class="titulo-carrusel">Carrusel</p>
 
@@ -152,8 +177,8 @@
           <button type="button" id="carrusel-anterior" class="flecha-carrusel" aria-label="Captura anterior">&#9664;</button>
 
           <div id="pista-carrusel" class="pista-carrusel">
-            <img src="./assets/headdy-captura-1.webp" alt="Captura de pantalla 1 de Dynamite Headdy">
-            <img src="./assets/headdy-captura-2.webp" alt="Captura de pantalla 2 de Dynamite Headdy">
+            <img src="./assets/dinamite-sc01.png" alt="Captura de pantalla 1 de Dynamite Headdy">
+            <img src="./assets/dinamite-sc02.jpg" alt="Captura de pantalla 2 de Dynamite Headdy">
           </div>
 
           <button type="button" id="carrusel-siguiente" class="flecha-carrusel" aria-label="Captura siguiente">&#9654;</button>
@@ -166,8 +191,298 @@
         <button type="button" id="boton-manual" class="boton-retro">MANUAL</button>
         <button type="button" id="boton-guia" class="boton-retro">GUÍA</button>
       </div>
+    </section>
+<!-- 2.3. Bloque de Generaciones (2ª a 5ª generación con cortinilla suave) -->
+    <section id="generaciones" class="seccion-generaciones" aria-label="Generaciones de videoconsolas">
+      <h2 class="titulo-vertical-generaciones">GENERACIONES</h2>
 
+      <div class="lista-generaciones">
+        <!-- 2ª Generación -->
+        <article class="tarjeta-generacion gen-2">
+          <button type="button" class="cabecera-generacion" aria-expanded="false">
+            <span class="numero-generacion">2ª <span class="palabra-generacion">GENERACION</span></span>
+            <span class="anios-generacion">1976-1983</span>
+          </button>
+          <div class="cortinilla-generacion">
+            <ul class="consolas-generacion">
+              <li><button type="button" class="boton-consola-gen" data-sistema="Atari 2600">ATARI 2600</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Magnavox">MAGNAVOX</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Intellivision">INTELLIVISION</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Colecovision">COLECOVISION</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Atari 5200">ATARI 5200</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Vectrex">VECTREX</button></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3ª Generación -->
+        <article class="tarjeta-generacion gen-3">
+          <button type="button" class="cabecera-generacion" aria-expanded="false">
+            <span class="numero-generacion">3ª <span class="palabra-generacion">GENERACION</span></span>
+            <span class="anios-generacion">1983-1987</span>
+          </button>
+          <div class="cortinilla-generacion">
+            <ul class="consolas-generacion">
+              <li><button type="button" class="boton-consola-gen" data-sistema="Sega SG 1000">SEGA SG 1000</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="NES/Famicom">NES/FAMICOM</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Master System">MASTER SYSTEM</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Atari 7800">ATARI 7800</button></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4ª Generación -->
+        <article class="tarjeta-generacion gen-4">
+          <button type="button" class="cabecera-generacion" aria-expanded="false">
+            <span class="numero-generacion">4ª <span class="palabra-generacion">GENERACION</span></span>
+            <span class="anios-generacion">1987-1993</span>
+          </button>
+          <div class="cortinilla-generacion">
+            <ul class="consolas-generacion">
+              <li><button type="button" class="boton-consola-gen" data-sistema="PC Engine">PC ENGINE</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Megadrive">MEGADRIVE</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Neo Geo">NEO GEO</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="SNES/Super Famicom">SNES/SUPER FAMICOM</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Philips CD-i">PHILIPS CD-I</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Mega CD">MEGA CD</button></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 5ª Generación -->
+        <article class="tarjeta-generacion gen-5">
+          <button type="button" class="cabecera-generacion" aria-expanded="false">
+            <span class="numero-generacion">5ª <span class="palabra-generacion">GENERACION</span></span>
+            <span class="anios-generacion">1993-1998</span>
+          </button>
+          <div class="cortinilla-generacion">
+            <ul class="consolas-generacion">
+              <li><button type="button" class="boton-consola-gen" data-sistema="Amiga CD32">AMIGA CD32</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="3DO">3DO</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Sega 32X">SEGA 32X</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Sega Saturn">SEGA SATURN</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="PlayStation">PLAYSTATION</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="PC-FX">PC-FX</button></li>
+              <li><button type="button" class="boton-consola-gen" data-sistema="Apple Bandai Pippin">APPLE BANDAI PIPPIN</button></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- 2.4. Bloque de Noticias retro -->
+    <section id="noticias" class="barra-noticias" aria-labelledby="titulo-noticias">
+      <h2 id="titulo-noticias" class="seccion-titulo-barra">NOTICIAS</h2>
+
+      <div id="lista-noticias" class="lista-noticias">
+        <!-- Noticia 1 -->
+        <article class="tarjeta-noticia">
+          <time class="fecha-noticia" datetime="1983-09-29">29 de septiembre de 1983</time>
+          <h3 class="titular-noticia">El entierro masivo de Atari en el desierto de Nuevo México</h3>
+          <p class="resumen-noticia">Atari enterró en el vertedero de Alamogordo miles de cartuchos no vendidos de E.T. y "Pac-Man" para Atari 2600. El fracaso comercial ...</p>
+        </article>
+
+        <!-- Noticia 2 -->
+        <article class="tarjeta-noticia">
+          <time class="fecha-noticia" datetime="1985-10-18">18 de octubre de 1985</time>
+          <h3 class="titular-noticia">Estrategia de Nintendo para camuflar la NES como un juguete</h3>
+          <p class="resumen-noticia">Tras el desplome del mercado estadounidense de videojuegos, las tiendas minoristas se negaban a vender consolas. Para introducir ...</p>
+        </article>
+
+        <!-- Noticia 3 -->
+        <article class="tarjeta-noticia">
+          <time class="fecha-noticia" datetime="1988-02-10">10 de febrero de 1988</time>
+          <h3 class="titular-noticia">El absentismo masivo por Dragon Quest III en Japón</h3>
+          <p class="resumen-noticia">El lanzamiento de "Dragon Quest III" para Famicom provocó que más de 300.000 estudiantes faltaran a clase para hacer cola frente a las tiendas ...</p>
+        </article>
+
+        <!-- Noticia 4 -->
+        <article class="tarjeta-noticia">
+          <time class="fecha-noticia" datetime="1989-03-22">22 de marzo de 1989</time>
+          <h3 class="titular-noticia">La disputa diplomática desde la Unión Soviética por Tetris</h3>
+          <p class="resumen-noticia">Diseñado por Alexey Pajitnov en Moscú, "Tetris" provocó un enredo de licencias internacionales en medio de la Guerra Fría. Henk Rogers ...</p>
+        </article>
+      </div>
+    </section>
+    <!-- 2.5. Formulario de participación para los foros ("Cuéntanos algo") -->
+    <section id="foros" class="seccion-formulario" aria-labelledby="titulo-formulario">
+      <form id="formulario-foro" class="formulario-foro" novalidate>
+        <div class="cabecera-formulario">
+          <h2 id="titulo-formulario" class="titulo-formulario">Cuéntanos algo</h2>
+
+          <div class="campo-sistema-favorito">
+            <label for="sistema-favorito" class="etiqueta-formulario">Sistema favorito</label>
+            <select id="sistema-favorito" name="sistema-favorito">
+              <option value="">Selecciona...</option>
+              <optgroup label="2ª Generación (1976-1983)">
+                <option value="Atari 2600">Atari 2600</option>
+                <option value="Magnavox">Magnavox</option>
+                <option value="Intellivision">Intellivision</option>
+                <option value="Colecovision">Colecovision</option>
+                <option value="Atari 5200">Atari 5200</option>
+                <option value="Vectrex">Vectrex</option>
+              </optgroup>
+              <optgroup label="3ª Generación (1983-1987)">
+                <option value="Sega SG 1000">Sega SG 1000</option>
+                <option value="NES/Famicom">NES/Famicom</option>
+                <option value="Master System">Master System</option>
+                <option value="Atari 7800">Atari 7800</option>
+              </optgroup>
+              <optgroup label="4ª Generación (1987-1993)">
+                <option value="PC Engine">PC Engine</option>
+                <option value="Megadrive">Megadrive</option>
+                <option value="Neo Geo">Neo Geo</option>
+                <option value="SNES/Super Famicom">SNES/Super Famicom</option>
+                <option value="Philips CD-i">Philips CD-i</option>
+                <option value="Mega CD">Mega CD</option>
+              </optgroup>
+              <optgroup label="5ª Generación (1993-1998)">
+                <option value="Amiga CD32">Amiga CD32</option>
+                <option value="3DO">3DO</option>
+                <option value="Sega 32X">Sega 32X</option>
+                <option value="Sega Saturn">Sega Saturn</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="PC-FX">PC-FX</option>
+                <option value="Apple Bandai Pippin">Apple Bandai Pippin</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="fila-datos-usuario">
+          <div class="campo-formulario">
+            <label for="nombre-usuario" class="oculto-vista">Nombre</label>
+            <input type="text" id="nombre-usuario" name="nombre" placeholder="Nombre" required>
+          </div>
+
+          <div class="campo-formulario">
+            <label for="email-usuario" class="oculto-vista">Email</label>
+            <input type="email" id="email-usuario" name="email" placeholder="Email" required>
+          </div>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="comentario-usuario" class="oculto-vista">Comentario</label>
+          <textarea id="comentario-usuario" name="comentario" rows="4" placeholder="Comentario" required></textarea>
+        </div>
+
+        <div class="pie-formulario">
+          <p id="estado-formulario" class="estado-formulario" role="status" aria-live="polite"></p>
+          <button type="submit" class="boton-enviar-foro">ENVIAR</button>
+        </div>
+      </form>
     </section>
   </main>
+<!-- 3. PIE DE PÁGINA -->
+  <footer id="contacto" class="pie-sitio">
+    <div class="contenedor pie-interior">
+
+      <!-- Bloque 1: Resumen de Generaciones (cada consola es un enlace pinchable) -->
+      <div class="pie-bloque pie-generaciones">
+        <h2 class="pie-titulo-principal">GENERACIONES</h2>
+
+        <div class="pie-rejilla-generaciones">
+          <div class="pie-grupo-gen">
+            <h3>-2ª Generación-</h3>
+            <ul class="pie-lista-consolas">
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Atari 2600">Atari 2600</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Magnavox">Magnavox</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Intellivision">Intellivision</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Colecovision">Colecovision</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Atari 5200">Atari 5200</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Vectrex">Vectrex</a></li>
+            </ul>
+          </div>
+
+          <div class="pie-grupo-gen">
+            <h3>-3ª Generación-</h3>
+            <ul class="pie-lista-consolas">
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Sega SG 1000">Sega SG 1000</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="NES/Famicom">NES/Famicom</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Master System">Master System</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Atari 7800">Atari 7800</a></li>
+            </ul>
+          </div>
+
+          <div class="pie-grupo-gen">
+            <h3>-4ª Generación-</h3>
+            <ul class="pie-lista-consolas">
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="PC Engine">PC Engine</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Megadrive">Megadrive</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Neo Geo">Neo Geo</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="SNES/Super Famicom">Super Famicom</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Philips CD-i">Philips CD-i</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Mega CD">Mega CD</a></li>
+            </ul>
+          </div>
+
+          <div class="pie-grupo-gen">
+            <h3>-5ª Generación-</h3>
+            <ul class="pie-lista-consolas">
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Amiga CD32">Amiga CD32</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="3DO">3DO</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Sega 32X">Sega 32X</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Sega Saturn">Sega Saturn</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="PlayStation">PlayStation</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="PC-FX">PC-FX</a></li>
+              <li><a href="#biblioteca" class="enlace-consola-pie" data-sistema="Apple Bandai Pippin">Apple Bandai Pippin</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque 2: Enlaces de Contenido, Recursos y Comunidad -->
+      <div class="pie-columnas-enlaces">
+        <div class="pie-columna">
+          <h2 class="pie-titulo-principal">CONTENIDO</h2>
+          <ul class="pie-lista">
+            <li><a href="#noticias">Noticias</a></li>
+            <li><a href="#biblioteca">Catálogo</a></li>
+            <li><a href="#ficha-juego">Galería</a></li>
+            <li><a href="#ficha-juego">BSO</a></li>
+            <li><a href="#noticias">Reportajes</a></li>
+          </ul>
+        </div>
+
+        <div class="pie-columna">
+          <h2 class="pie-titulo-principal">RECURSOS</h2>
+          <ul class="pie-lista">
+            <li><a href="#boton-manual">Manuales</a></li>
+            <li><a href="#boton-guia">Guías</a></li>
+            <li><a href="#boton-trucos">Trucos</a></li>
+            <li><a href="#ficha-juego">Romhacks</a></li>
+            <li><a href="#foros">Consejos</a></li>
+          </ul>
+        </div>
+
+        <div class="pie-columna">
+          <h2 class="pie-titulo-principal">COMUNIDAD</h2>
+          <ul class="pie-lista">
+            <li><a href="#foros">Foros</a></li>
+            <li><a href="#foros">Mercadillo</a></li>
+            <li><a href="#foros">Discord</a></li>
+            <li><a href="#foros">YouTube</a></li>
+            <li><a href="#foros">X</a></li>
+            <li><a href="#noticias">Eventos</a></li>
+            <li><a href="#foros">Colabora</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bloque 3: Logo inferior, copyright y enlaces legales -->
+      <div class="pie-marca">
+        <a href="index.html" class="logo logo-pie" aria-label="Volver arriba en Retro*World">
+          RETRO<span>*</span>WORLD
+        </a>
+        <p class="pie-copyright">2025-2026 RETROWORLD.COM</p>
+        <ul class="pie-legales">
+          <li><a href="#contacto">&gt; GDPR</a></li>
+          <li><a href="#contacto">&gt; Términos y condiciones</a></li>
+        </ul>
+        <p>Datos e imágenes proporcionados por <a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">RAWG</a>.</p>
+      </div>
+
+    </div>
+    
+  </footer>
 </body>
 </html>
