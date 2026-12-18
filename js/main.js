@@ -619,3 +619,11 @@ botonesRegion.forEach((boton) => {
     boton.setAttribute('aria-pressed', 'true');
   });
 });
+// Seleccionar todo el texto al hacer doble clic en los buscadores
+[inputBuscarJuego, inputBuscarSistema].forEach((input) => {
+  if (!input) return;
+
+  input.addEventListener('dblclick', () => {
+    input.select();
+  });
+});
